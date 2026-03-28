@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abril Azul — SENAC 2026</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --azul: #1E4B8F;
+      --azul-claro: #3A7BD5;
+      --ceu: #A8CBF0;
+      --branco: #F5F8FF;
+      --amarelo: #F5C842;
+      --cinza: #2C2C3A;
+      --cinza-leve: #6B7280;
+      --puzzle-1: #3A7BD5;
+      --puzzle-2: #F5C842;
+      --puzzle-3: #E05B5B;
+      --puzzle-4: #5BAE8C;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--branco);
+      color: var(--cinza);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: rgba(245, 248, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(30, 75, 143, 0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--azul);
+      letter-spacing: 1px;
+    }
+
+    .nav-logo span {
+      color: var(--amarelo);
+    }
+
+    .nav-steps {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ceu);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .nav-dot.active {
+      background: var(--azul);
+      transform: scale(1.4);
+    }
+
+    /* SLIDES */
+    .slide {
+      display: none;
+      min-height: 100vh;
+      padding-top: 72px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* SLIDE 1 — CAPA */
+    #s1 {
+      background: var(--azul);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .puzzle-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .puzzle-piece {
+      position: absolute;
+      opacity: 0.08;
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-30px) rotate(10deg);
+      }
+
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+    }
+
+    .capa-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--amarelo);
+      margin-bottom: 24px;
+    }
+
+    .capa-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 0.95;
+      margin-bottom: 16px;
+    }
+
+    .capa-titulo em {
+      color: var(--amarelo);
+      font-style: italic;
+    }
+
+    .capa-subtitulo {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--ceu);
+      max-width: 500px;
+      line-height: 1.6;
+      margin-bottom: 48px;
+    }
+
+    .capa-senac {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 40px;
+      padding: 10px 24px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .capa-senac::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amarelo);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.5);
+        opacity: 0.5;
+      }
+    }
+
+    .capa-ano {
+      position: absolute;
+      bottom: 40px;
+      right: 48px;
+      font-family: 'Playfair Display', serif;
+      font-size: 120px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* SLIDE 2 — O QUE É */
+    #s2 {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 48px 60px;
+      background: var(--branco);
+    }
+
+    .slide-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--azul-claro);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .slide-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 900;
+      color: var(--azul);
+      text-align: center;
+      line-height: 1.1;
+      margin-bottom: 48px;
+      max-width: 700px;
+    }
+
+    .slide-titulo em {
+      font-style: italic;
+      color: var(--azul-claro);
+    }
+
+    .spectrum-visual {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      margin-bottom: 48px;
+      height: 80px;
+    }
+
+    .spectrum-bar {
+      width: 18px;
+      border-radius: 4px 4px 0 0;
+      transition: all 0.3s;
+    }
+
+    .info-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .info-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px 28px;
+      border: 1.5px solid rgba(30, 75, 143, 0.08);
+      box-shadow: 0 4px 24px rgba(30, 75, 143, 0.06);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(30, 75, 143, 0.12);
+    }
+
+    .info-card .icone {
+      font-size: 40px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .info-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--azul);
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      font-size: 14px;
+      color: var(--cinza-leve);
+      line-height: 1.6;
+    }
+
+    .stat-destaque {
+      background: var(--azul);
+      color: #fff;
+    }
+
+    .stat-destaque h3 {
+      color: var(--amarelo);
+    }
+
+    .stat-destaque p {
+      color: var(--ceu);
+    }
+
+    /* SLIDE 3 — OBJETIVO */
+    #s3 {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 48px 60px;
+      background: linear-gradient(160deg, #F5F8FF 60%, #E8F0FD);
+    }
+
+    .objetivo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .objetivo-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 36px;
+      border-left: 4px solid var(--azul-claro);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .objetivo-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--ceu);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .objetivo-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--azul);
+      margin-bottom: 10px;
+    }
+
+    .objetivo-card p {
+      font-size: 14px;
+      color: var(--cinza-leve);
+      line-height: 1.7;
+    }
+
+    .objetivo-card.destaque {
+      background: var(--azul);
+      border-left-color: var(--amarelo);
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .objetivo-card.destaque .num {
+      color: rgba(168, 203, 240, 0.4);
+    }
+
+    .objetivo-card.destaque h3 {
+      color: var(--amarelo);
+      font-size: 28px;
+    }
+
+    .objetivo-card.destaque p {
+      color: var(--ceu);
+      font-size: 16px;
+    }
+
+    /* SLIDE 4 — ETAPAS */
+    #s4 {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 48px 60px;
+      background: var(--branco);
+    }
+
+    .timeline {
+      max-width: 800px;
+      width: 100%;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 36px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--azul), var(--ceu));
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+      margin-bottom: 36px;
+      position: relative;
+    }
+
+    .tl-dot {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 20px rgba(30, 75, 143, 0.2);
+    }
+
+    .tl-content {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px 32px;
+      flex: 1;
+      border: 1.5px solid rgba(30, 75, 143, 0.08);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .tl-semana {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--azul-claro);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .tl-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--azul);
+      margin-bottom: 8px;
+    }
+
+    .tl-content p {
+      font-size: 14px;
+      color: var(--cinza-leve);
+      line-height: 1.6;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* SLIDE 5 — OFICINAS */
+    #s5 {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 48px 60px;
+      background: linear-gradient(160deg, #E8F0FD 0%, var(--branco) 100%);
+    }
+
+    .oficinas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .oficina-card {
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .oficina-card:hover {
+      transform: scale(1.04);
+    }
+
+    .oficina-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .oficina-card:hover::before {
+      opacity: 1;
+    }
+
+    .oficina-card .oc-icone {
+      font-size: 44px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .oficina-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .oficina-card p {
+      font-size: 13px;
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+
+    .oficina-destaque {
+      grid-column: span 3;
+      background: var(--azul);
+      border-radius: 20px;
+      padding: 28px 36px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #fff;
+    }
+
+    .oficina-destaque .od-icone {
+      font-size: 52px;
+    }
+
+    .oficina-destaque h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--amarelo);
+      margin-bottom: 6px;
+    }
+
+    .oficina-destaque p {
+      font-size: 14px;
+      color: var(--ceu);
+      line-height: 1.6;
+    }
+
+    /* SLIDE 6 — IMPACTO */
+    #s6 {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 48px 60px;
+      background: var(--azul);
+      color: #fff;
+      text-align: center;
+    }
+
+    #s6 .slide-label {
+      color: var(--amarelo);
+    }
+
+    #s6 .slide-titulo {
+      color: #fff;
+    }
+
+    .metricas {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      width: 100%;
+      margin-bottom: 48px;
+    }
+
+    .metrica {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 32px 20px;
+      transition: background 0.3s;
+    }
+
+    .metrica:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .metrica .numero {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--amarelo);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .metrica p {
+      font-size: 14px;
+      color: var(--ceu);
+      line-height: 1.4;
+    }
+
+    .frase-final {
+      max-width: 640px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 3vw, 28px);
+      font-style: italic;
+      color: var(--ceu);
+      line-height: 1.5;
+      border-left: 3px solid var(--amarelo);
+      padding-left: 24px;
+      text-align: left;
+    }
+
+    /* SLIDE 7 — PRÓXIMOS PASSOS */
+    #s7 {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 48px 60px;
+      background: var(--branco);
+    }
+
+    .passos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 820px;
+      width: 100%;
+      margin-bottom: 40px;
+    }
+
+    .passo {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px 30px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      border: 1.5px solid rgba(30, 75, 143, 0.08);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .passo-check {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--azul);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .passo h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--azul);
+      margin-bottom: 4px;
+    }
+
+    .passo p {
+      font-size: 13px;
+      color: var(--cinza-leve);
+      line-height: 1.5;
+    }
+
+    .cta-final {
+      background: var(--azul);
+      color: #fff;
+      border-radius: 24px;
+      padding: 36px 48px;
+      max-width: 820px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cta-final h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--amarelo);
+      margin-bottom: 8px;
+    }
+
+    .cta-final p {
+      font-size: 15px;
+      color: var(--ceu);
+      line-height: 1.5;
+    }
+
+    .cta-puzzle {
+      font-size: 80px;
+      flex-shrink: 0;
+      animation: spin-slow 8s linear infinite;
+    }
+
+    @keyframes spin-slow {
+      from {
+        transform: rotate(0);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* NAVEGAÇÃO BOTÕES */
+    .nav-btns {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 200;
+    }
+
+    .btn-nav {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-prev {
+      background: #fff;
+      color: var(--azul);
+    }
+
+    .btn-next {
+      background: var(--azul);
+      color: #fff;
+    }
+
+    .btn-nav:hover {
+      transform: scale(1.1);
+    }
+
+    .slide-counter {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 0 16px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--azul);
+    }
+
+    /* Responsive touch */
+    @media (max-width: 720px) {
+      .info-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .objetivo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .objetivo-card.destaque {
+        grid-column: span 1;
+        flex-direction: column;
+      }
+
+      .oficinas-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .oficina-destaque {
+        grid-column: span 2;
+      }
+
+      .metricas {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .passos {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-final {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav {
+        padding: 12px 20px;
+      }
+
+      .nav-logo {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Abril <span>Azul</span></div>
+    <div class="nav-steps" id="navDots"></div>
+  </nav>
+
+  <!-- SLIDE 1 — CAPA -->
+  <div class="slide active" id="s1">
+    <div class="puzzle-bg" id="puzzleBg"></div>
+    <div class="capa-tag">SENAC · Projeto Institucional · Abril 2026</div>
+    <h1 class="capa-titulo">Abril<br><em>Azul</em></h1>
+    <p class="capa-subtitulo">Um projeto de empatia, inclusão e transformação sobre o Espectro Autista</p>
+    <div class="capa-senac">Apresentação</div>
+    <div class="capa-ano">2026</div>
+  </div>
+
+  <!-- SLIDE 2 — O QUE É O TEA -->
+  <div class="slide" id="s2">
+    <div class="slide-label">Contexto</div>
+    <h2 class="slide-titulo">Sobre o <em>Espectro Autista</em></h2>
+
+    <div class="spectrum-visual" id="spectrumBars"></div>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <span class="icone">🧩</span>
+        <h3>Espectro Amplo</h3>
+        <p>O TEA abrange uma grande diversidade de perfis — cada pessoa autista é única, com habilidades, desafios e
+          formas de se expressar diferentes.</p>
+      </div>
+      <div class="info-card stat-destaque">
+        <span class="icone" style="color:var(--amarelo)">📊</span>
+        <h3>1 em cada 36</h3>
+        <p>crianças no mundo é diagnosticada com TEA, segundo a OMS. No Brasil, estima-se mais de 2 milhões de pessoas.
+        </p>
+      </div>
+      <div class="info-card">
+        <span class="icone">🤝</span>
+        <h3>Inclusão Real</h3>
+        <p>Inclusão vai além de receber — é criar ambientes que respeitem e valorizem as diferenças neurológicas de cada
+          indivíduo.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 — OBJETIVO -->
+  <div class="slide" id="s3">
+    <div class="slide-label">Propósito</div>
+    <h2 class="slide-titulo">Por que <br>este projeto?</h2>
+
+    <div class="objetivo-grid">
+      <div class="objetivo-card">
+        <div class="num">01</div>
+        <h3>Sensibilizar</h3>
+        <p>Criar empatia genuína entre os alunos do SENAC sobre a realidade das pessoas no espectro autista.</p>
+      </div>
+      <div class="objetivo-card">
+        <div class="num">02</div>
+        <h3>Capacitar</h3>
+        <p>Fornecer conhecimento prático e ferramentas para que os alunos saibam como atuar com respeito e eficiência.
+        </p>
+      </div>
+      <div class="objetivo-card destaque">
+        <div>
+          <div class="num">03</div>
+          <h3>Conectar & Transformar</h3>
+          <p>Ir além da teoria — colocar os alunos em contato real com pessoas autistas por meio de oficinas práticas,
+            gerando transformação mútua e experiências que ficam para a vida.</p>
+        </div>
+        <div style="font-size:80px;flex-shrink:0">🌟</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 — ETAPAS -->
+  <div class="slide" id="s4">
+    <div class="slide-label">Estrutura</div>
+    <h2 class="slide-titulo" style="margin-bottom:40px">As <em>4 etapas</em> do projeto</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-dot" style="background:var(--azul)">📚</div>
+        <div class="tl-content">
+          <div class="tl-semana">Semana 1</div>
+          <h3>Plano de Aula — Sensibilização</h3>
+          <p>Aula estruturada para todos os cursos do SENAC, com vídeo institucional sobre o espectro autista, dinâmicas
+            e atividades de empatia. Conteúdo adaptado a diferentes áreas de formação, para que os instrutores
+            desenvolvam em uma de suas aulas</p>
+          <div class="tags">
+            <span class="tag" style="background:#EBF3FD;color:var(--azul)">📹 Vídeo Institucional</span>
+            <span class="tag" style="background:#FFF8E0;color:#A07800">✏️ Atividades</span>
+            <span class="tag" style="background:#E8F6EF;color:#2E7D5E">💬 Discussão em grupo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-dot" style="background:var(--puzzle-4)">🎤</div>
+        <div class="tl-content">
+          <div class="tl-semana">Semana 2</div>
+          <h3>Palestra com Especialista</h3>
+          <p>Profissional especializada no TEA apresenta fundamentos clínicos, relatos reais e orientações práticas para
+            lidar com pessoas autistas no dia a dia profissional e pessoal.</p>
+          <div class="tags">
+            <span class="tag" style="background:#EBF3FD;color:var(--azul)">🧠 Expert convidada</span>
+            <span class="tag" style="background:#FFF0F0;color:#C0392B">❓ Perguntas abertas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-dot" style="background:var(--puzzle-2)">🛠️</div>
+        <div class="tl-content">
+          <div class="tl-semana">Semanas 3 e 4</div>
+          <h3>Oficinas para Pessoas Autistas</h3>
+          <p>Os alunos do SENAC ensinam diferentes temas — informática, cuidados em saúde, artesanato e mais — para
+            pessoas autistas de diversas idades, em formato quase individual (1–2 autistas por aluno).</p>
+          <div class="tags">
+            <span class="tag" style="background:#FFF8E0;color:#A07800">👥 Ensino 1:1 ou 1:2</span>
+            <span class="tag" style="background:#E8F6EF;color:#2E7D5E">🌈 Múltiplos cursos</span>
+            <span class="tag" style="background:#EBF3FD;color:var(--azul)">🔄 Prática real</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-dot" style="background:var(--puzzle-3)">🗣️</div>
+        <div class="tl-content">
+          <div class="tl-semana">Final de Abril</div>
+          <h3>Roda de Conversa — Reflexão Final</h3>
+          <p>As turmas se reúnem para compartilhar experiências vividas nas oficinas. Momento de escuta, reflexão e
+            consolidação do aprendizado humano e profissional.</p>
+          <div class="tags">
+            <span class="tag" style="background:#FFF0F0;color:#C0392B">❤️ Troca de experiências</span>
+            <span class="tag" style="background:#EBF3FD;color:var(--azul)">📝 Depoimentos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 — OFICINAS -->
+  <div class="slide" id="s5">
+    <div class="slide-label">Oficinas</div>
+    <h2 class="slide-titulo">O que os alunos<br><em>vão ensinar?</em></h2>
+
+    <div class="oficinas-grid">
+      <div class="oficina-card" style="background:linear-gradient(135deg,#1E4B8F,#3A7BD5)">
+        <span class="oc-icone">💻</span>
+        <h3>Informática</h3>
+        <p>Uso básico do computador, internet segura e ferramentas digitais</p>
+      </div>
+      <div class="oficina-card" style="background:linear-gradient(135deg,#5BAE8C,#2E7D5E)">
+        <span class="oc-icone">🩺</span>
+        <h3>Saúde & Cuidados</h3>
+        <p>Higiene, orientações de enfermagem e primeiros cuidados</p>
+      </div>
+      <div class="oficina-card" style="background:linear-gradient(135deg,#F5C842,#E0A020)">
+        <span class="oc-icone">🎨</span>
+        <h3>Arte & Criatividade</h3>
+        <p>Expressão artística, artesanato e habilidades manuais</p>
+      </div>
+      <div class="oficina-card" style="background:linear-gradient(135deg,#E05B5B,#B03030)">
+        <span class="oc-icone">🍳</span>
+        <h3>Gastronomia</h3>
+        <p>Receitas simples, segurança alimentar e nutrição básica</p>
+      </div>
+      <div class="oficina-card" style="background:linear-gradient(135deg,#7B5EA7,#4A2D7A)">
+        <span class="oc-icone">📚</span>
+        <h3>Leitura & Comunicação</h3>
+        <p>Leitura, escrita e formas alternativas de comunicação</p>
+      </div>
+      <div class="oficina-card" style="background:linear-gradient(135deg,#3AAFA9,#1A6E6A)">
+        <span class="oc-icone">💼</span>
+        <h3>Mundo do Trabalho</h3>
+        <p>Noções de mercado de trabalho e desenvolvimento pessoal</p>
+      </div>
+      <div class="oficina-destaque">
+        <div class="od-icone">✨</div>
+        <div>
+          <h3>Formato diferenciado: quase individual</h3>
+          <p>Como há muitos alunos no SENAC, cada aluno ou dupla vai atender 1 a 2 pessoas autistas por vez — criando um
+            ambiente calmo, personalizado e altamente efetivo para o aprendizado de todos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6 — IMPACTO ESPERADO -->
+  <div class="slide" id="s6">
+    <div class="slide-label">Impacto</div>
+    <h2 class="slide-titulo">O que esperamos<br>alcançar?</h2>
+
+    <div class="metricas">
+      <div class="metrica">
+        <div class="numero">100%</div>
+        <p>dos alunos com formação em sensibilização sobre TEA</p>
+      </div>
+      <div class="metrica">
+        <div class="numero">+6</div>
+        <p>cursos do SENAC participando das oficinas</p>
+      </div>
+      <div class="metrica">
+        <div class="numero">1:1</div>
+        <p>formato de atendimento nas oficinas para máximo impacto</p>
+      </div>
+      <div class="metrica">
+        <div class="numero">↑</div>
+        <p>empatia, inclusão e habilidades sociais como legado permanente</p>
+      </div>
+    </div>
+
+    <div class="frase-final">
+      "Quando ensinamos com empatia, aprendemos sobre nós mesmos. O Abril Azul transforma quem ensina tanto quanto quem
+      aprende."
+    </div>
+  </div>
+
+  <!-- SLIDE 7 — PRÓXIMOS PASSOS -->
+  <div class="slide" id="s7">
+    <div class="slide-label">Ação</div>
+    <h2 class="slide-titulo">Próximos<br><em>passos</em></h2>
+
+    <div class="passos">
+      <div class="passo">
+        <div class="passo-check">✅</div>
+        <div>
+          <h4>Aprovação do projeto</h4>
+          <p>Apresentar à coordenação e obter aprovação formal para mobilizar os cursos e professores.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-check">🎤</div>
+        <div>
+          <h4>Convidar a especialista</h4>
+          <p>Contatar e confirmar profissional especializada em TEA para a palestra de sensibilização.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-check">📋</div>
+        <div>
+          <h4>Elaborar plano de aula</h4>
+          <p>Desenvolver material adaptado para cada área de formação, com vídeo e atividades práticas.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-check">🤝</div>
+        <div>
+          <h4>Parcerias para as oficinas</h4>
+          <p>Articular com instituições de apoio ao autismo para trazer participantes às oficinas.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-check">📅</div>
+        <div>
+          <h4>Cronograma detalhado</h4>
+          <p>Definir datas exatas das ações dentro do mês de abril junto às coordenações de curso.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-check">📣</div>
+        <div>
+          <h4>Comunicação interna</h4>
+          <p>Divulgar o projeto para toda a comunidade SENAC: alunos, professores e funcionários.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-final">
+      <div>
+        <h3>Vamos construir isso juntos?</h3>
+        <p>O Abril Azul no SENAC é uma oportunidade única de transformar o aprendizado técnico em aprendizado humano — e
+          deixar um legado de inclusão que vai além das salas de aula.</p>
+      </div>
+      <div class="cta-puzzle">🧩</div>
+    </div>
+  </div>
+
+  <!-- NAVEGAÇÃO -->
+  <div class="nav-btns">
+    <button class="btn-nav btn-prev" id="btnPrev" onclick="navigate(-1)">←</button>
+    <div class="slide-counter" id="counter">1 / 7</div>
+    <button class="btn-nav btn-next" id="btnNext" onclick="navigate(1)">→</button>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let current = 0;
+
+    // CRIAR DOTS
+    const dotsEl = document.getElementById('navDots');
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goTo(i);
+      dotsEl.appendChild(d);
+    });
+
+    // SPECTRUM BARS
+    const barsEl = document.getElementById('spectrumBars');
+    const colors = ['#1E4B8F', '#3A7BD5', '#6BA3E8', '#A8CBF0', '#F5C842', '#5BAE8C', '#E05B5B', '#7B5EA7', '#3AAFA9', '#F0A050', '#E05B8C', '#3A9BD5'];
+    const heights = [40, 55, 35, 70, 50, 65, 45, 80, 38, 60, 72, 42];
+    colors.forEach((c, i) => {
+      const b = document.createElement('div');
+      b.className = 'spectrum-bar';
+      b.style.cssText = `height:${heights[i]}px;background:${c};`;
+      barsEl.appendChild(b);
+    });
+
+    // PUZZLE PIECES (background)
+    const puzzleBg = document.getElementById('puzzleBg');
+    const puzzleSvg = `<svg width="60" height="60" viewBox="0 0 60 60" fill="white"><path d="M10 10 h15 c0-5 5-8 8-5 3-3 8 0 8 5 h9 v15 c5 0 8 5 5 8 3 3 0 8-5 8 v9 H35 c0 5-5 8-8 5-3 3-8 0-8-5 H10 V35 c-5 0-8-5-5-8-3-3 0-8 5-8 V10z"/></svg>`;
+    for (let i = 0; i < 12; i++) {
+      const div = document.createElement('div');
+      div.className = 'puzzle-piece';
+      const size = 40 + Math.random() * 80;
+      const dur = 4 + Math.random() * 6;
+      const delay = Math.random() * -8;
+      div.style.cssText = `
+      left:${Math.random() * 100}%;
+      top:${Math.random() * 100}%;
+      width:${size}px; height:${size}px;
+      animation-duration:${dur}s;
+      animation-delay:${delay}s;
+      transform:rotate(${Math.random() * 360}deg);
+    `;
+      div.innerHTML = puzzleSvg;
+      puzzleBg.appendChild(div);
+    }
+
+    function goTo(n) {
+      slides[current].classList.remove('active');
+      document.querySelectorAll('.nav-dot')[current].classList.remove('active');
+      current = n;
+      slides[current].classList.add('active');
+      document.querySelectorAll('.nav-dot')[current].classList.add('active');
+      document.getElementById('counter').textContent = `${current + 1} / ${totalSlides}`;
+      document.getElementById('btnPrev').style.opacity = current === 0 ? '0.3' : '1';
+      document.getElementById('btnNext').style.opacity = current === totalSlides - 1 ? '0.3' : '1';
+      window.scrollTo(0, 0);
+    }
+
+    function navigate(dir) {
+      const next = current + dir;
+      if (next >= 0 && next < totalSlides) goTo(next);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+    });
+
+    // Init
+    document.getElementById('btnPrev').style.opacity = '0.3';
+    goTo(0);
+  </script>
+</body>
+
+</html>
