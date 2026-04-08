@@ -5,22 +5,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abril Azul — SENAC 2026</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --azul: #1E4B8F;
-      --azul-claro: #3A7BD5;
+      --azul-escuro: #1A1D45;
+      --azul-texto: #2A2D5C;
+      --rosa-vibrante: #E85D98;
+      --amarelo: #F6D03A;
+      --fundo-claro: #E5EEF8;
+      --branco: #FFFFFF;
+      --cinza-leve: #4F517D;
+      
+      --azul: #1A1D45;
+      --azul-claro: #E85D98;
       --ceu: #A8CBF0;
-      --branco: #F5F8FF;
-      --amarelo: #F5C842;
-      --cinza: #2C2C3A;
-      --cinza-leve: #6B7280;
-      --puzzle-1: #3A7BD5;
-      --puzzle-2: #F5C842;
-      --puzzle-3: #E05B5B;
-      --puzzle-4: #5BAE8C;
+      --cinza: #2A2D5C;
+      
+      --puzzle-1: #E85D98;
+      --puzzle-2: #F6D03A;
+      --puzzle-3: #53C9A5;
+      --puzzle-4: #E78252;
     }
 
     * {
@@ -30,9 +34,9 @@
     }
 
     body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--branco);
-      color: var(--cinza);
+      font-family: 'Montserrat', sans-serif;
+      background: var(--fundo-claro);
+      color: var(--azul-texto);
       overflow-x: hidden;
     }
 
@@ -53,7 +57,7 @@
     }
 
     .nav-logo {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 18px;
       font-weight: 700;
       color: var(--azul);
@@ -110,7 +114,7 @@
 
     /* SLIDE 1 — CAPA */
     #s1 {
-      background: var(--azul);
+      background: var(--fundo-claro);
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -118,6 +122,24 @@
       overflow: hidden;
       text-align: center;
     }
+
+    .hero-grafic {
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 65vh;
+      object-fit: cover;
+      object-position: bottom;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .capa-tag, .capa-titulo, .capa-subtitulo, .capa-senac {
+      position: relative;
+      z-index: 10;
+    }
+
 
     .puzzle-bg {
       position: absolute;
@@ -150,28 +172,28 @@
       font-weight: 500;
       letter-spacing: 4px;
       text-transform: uppercase;
-      color: var(--amarelo);
+      color: var(--rosa-vibrante);
       margin-bottom: 24px;
     }
 
     .capa-titulo {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: clamp(52px, 8vw, 96px);
       font-weight: 900;
-      color: #fff;
+      color: var(--azul-escuro);
       line-height: 0.95;
       margin-bottom: 16px;
     }
 
     .capa-titulo em {
-      color: var(--amarelo);
+      color: var(--rosa-vibrante);
       font-style: italic;
     }
 
     .capa-subtitulo {
       font-size: 18px;
-      font-weight: 300;
-      color: var(--ceu);
+      font-weight: 500;
+      color: var(--cinza-leve);
       max-width: 500px;
       line-height: 1.6;
       margin-bottom: 48px;
@@ -181,11 +203,11 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(26, 29, 69, 0.05);
+      border: 1px solid rgba(26, 29, 69, 0.15);
       border-radius: 40px;
       padding: 10px 24px;
-      color: #fff;
+      color: var(--azul-escuro);
       font-size: 14px;
       font-weight: 500;
     }
@@ -195,7 +217,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--amarelo);
+      background: var(--rosa-vibrante);
       animation: pulse 1.5s ease-in-out infinite;
     }
 
@@ -217,10 +239,10 @@
       position: absolute;
       bottom: 40px;
       right: 48px;
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 120px;
       font-weight: 900;
-      color: rgba(255, 255, 255, 0.04);
+      color: rgba(26, 29, 69, 0.03);
       line-height: 1;
       pointer-events: none;
     }
@@ -231,7 +253,7 @@
       align-items: center;
       justify-content: center;
       padding: 100px 48px 60px;
-      background: var(--branco);
+      background: var(--fundo-claro);
     }
 
     .slide-label {
@@ -244,7 +266,7 @@
     }
 
     .slide-titulo {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: clamp(32px, 5vw, 56px);
       font-weight: 900;
       color: var(--azul);
@@ -303,7 +325,7 @@
     }
 
     .info-card h3 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 24px;
       font-weight: 700;
       color: var(--azul);
@@ -335,7 +357,7 @@
       align-items: center;
       justify-content: center;
       padding: 100px 48px 60px;
-      background: linear-gradient(160deg, #F5F8FF 60%, #E8F0FD);
+      background: linear-gradient(160deg, var(--fundo-claro) 60%, #FFFFFF);
     }
 
     .objetivo-grid {
@@ -355,7 +377,7 @@
     }
 
     .objetivo-card .num {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 56px;
       font-weight: 900;
       color: var(--ceu);
@@ -364,7 +386,7 @@
     }
 
     .objetivo-card h3 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 26px;
       color: var(--azul);
       margin-bottom: 12px;
@@ -405,7 +427,7 @@
       align-items: center;
       justify-content: center;
       padding: 100px 48px 60px;
-      background: var(--branco);
+      background: #FFFFFF;
     }
 
     .timeline {
@@ -474,7 +496,7 @@
     }
 
     .tl-content h3 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 20px;
       color: var(--azul);
       margin-bottom: 8px;
@@ -507,7 +529,7 @@
       align-items: center;
       justify-content: center;
       padding: 100px 48px 60px;
-      background: linear-gradient(160deg, #E8F0FD 0%, var(--branco) 100%);
+      background: linear-gradient(160deg, #FFFFFF 0%, var(--fundo-claro) 100%);
     }
 
     .oficinas-grid {
@@ -553,7 +575,7 @@
     }
 
     .oficina-card h3 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 20px;
       font-weight: 700;
       margin-bottom: 6px;
@@ -581,7 +603,7 @@
     }
 
     .oficina-destaque h3 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 22px;
       color: var(--amarelo);
       margin-bottom: 6px;
@@ -634,7 +656,7 @@
     }
 
     .metrica .numero {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 48px;
       font-weight: 900;
       color: var(--amarelo);
@@ -650,7 +672,7 @@
 
     .frase-final {
       max-width: 640px;
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: clamp(20px, 3vw, 28px);
       font-style: italic;
       color: var(--ceu);
@@ -666,7 +688,7 @@
       align-items: center;
       justify-content: center;
       padding: 100px 48px 60px;
-      background: var(--branco);
+      background: var(--fundo-claro);
     }
 
     .passos {
@@ -737,7 +759,7 @@
     }
 
     .passo h4 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 18px;
       color: var(--azul);
       margin-bottom: 4px;
@@ -763,7 +785,7 @@
     }
 
     .cta-final h3 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 26px;
       color: var(--amarelo);
       margin-bottom: 8px;
@@ -926,6 +948,7 @@
 
   <!-- SLIDE 1 — CAPA -->
   <div class="slide active" id="s1">
+    <img src="grafic.png" alt="Arte Gráfica Mentes" class="hero-grafic" />
     <div class="puzzle-bg" id="puzzleBg"></div>
     <div class="capa-tag">SENAC · Calendário Consciente · Abril 2026</div>
     <h1 class="capa-titulo">Abril<br><em>Azul</em></h1>
